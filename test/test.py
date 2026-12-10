@@ -68,3 +68,38 @@ async def test_project(dut):
     assert dut.uo_out[0].value == 1
     assert dut.uo_out[1].value == 0
 
+    dut.ui_in[0].value = 0
+    dut.ui_in[1].value = 1
+    dut.ui_in[2].value = 1
+    await ClockCycles(dut.clk, 10)
+    assert dut.uo_out[0].value == 0
+    assert dut.uo_out[1].value == 1
+
+    dut.ui_in[0].value = 1
+    dut.ui_in[1].value = 0
+    dut.ui_in[2].value = 0
+    await ClockCycles(dut.clk, 10)
+    assert dut.uo_out[0].value == 1
+    assert dut.uo_out[1].value == 0
+
+    dut.ui_in[0].value = 1
+    dut.ui_in[1].value = 0
+    dut.ui_in[2].value = 1
+    await ClockCycles(dut.clk, 10)
+    assert dut.uo_out[0].value == 0
+    assert dut.uo_out[1].value == 1
+
+    dut.ui_in[0].value = 1
+    dut.ui_in[1].value = 1
+    dut.ui_in[2].value = 0
+    await ClockCycles(dut.clk, 10)
+    assert dut.uo_out[0].value == 0
+    assert dut.uo_out[1].value == 1
+
+    dut.ui_in[0].value = 1
+    dut.ui_in[1].value = 1
+    dut.ui_in[2].value = 1
+    await ClockCycles(dut.clk, 10)
+    assert dut.uo_out[0].value == 1
+    assert dut.uo_out[1].value == 1
+
